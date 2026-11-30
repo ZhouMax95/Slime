@@ -160,7 +160,7 @@ Material:
     - _OutlineNormalEncoding: 2
     - _OutlineProjectionMode: 1
     - _OutlineWidth: 0.52
-    - _OutlineWidthPixels: 1.42
+    - _OutlineWidthPixels: 2
     - _OutlineWidthScalingMode: 0
     - _OutlineZOffset: 0
     - _PBRBlend: 1

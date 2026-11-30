@@ -11,6 +11,7 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
 
     // 折叠状态保存在当前 Inspector 中，不会写入材质。
     private bool texturesOpen = true, rampOpen = true, shadowOpen = true, aoOpen = true, sssOpen = true;
+    private bool blinnPhongOpen = true;
     private bool pbrOpen = true, ggxOpen = true, nprOpen;
     private bool outlineOpen = true, debugOpen = true, settingsOpen;
 
@@ -30,6 +31,9 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
                 new[] { "连续 Ramp", "二分 Ramp + 阴影色", "二分阴影 + 假 SSS" });
             if (skinMode.hasMixedValue || skinMode.floatValue < 1.5f)
                 Property("_RampTintStrength");
+            // 连续 Ramp 直接使用半兰伯特，假 SSS 不采样 Ramp；只有二分 Ramp 使用此半宽。
+            if (skinMode.hasMixedValue || (skinMode.floatValue >= 0.5f && skinMode.floatValue < 1.5f))
+                Property("_RampSoftness");
         }
         bool showRamp = !isBody || skinMode.hasMixedValue || skinMode.floatValue < 1.5f;
         bool showShadow = !isBody || skinMode.hasMixedValue || skinMode.floatValue >= 0.5f;
@@ -62,6 +66,19 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
         {
             Group("假 SSS 交界色带", ref sssOpen,
                 "_ShadowEdgeColor", "_ShadowEdgeStrength");
+        }
+        // Cloth 使用 PBR / NPR 高光，只有 Body 存在标准 Blinn-Phong 高光参数。
+        if (isBody && Section("Blinn-Phong 高光", ref blinnPhongOpen))
+        {
+            Property("_SpecularIntensity");
+            Property("_SpecularExponent");
+            Property("_SpecularThreshold");
+            Property("_SpecularSoftness");
+            EditorGUILayout.HelpBox(
+                "标准 Blinn-Phong：高光颜色为白色。\n" +
+                "强度为 0 时关闭高光；指数 32 为标准值，越大越集中、越小越铺开。\n" +
+                "阈值裁掉暗部高光，过渡半宽控制边缘软硬：0 为硬边，越大越柔和。\n" +
+                "只作用于主光，不乘固有阴影。", MessageType.Info);
         }
         if (Section("AOMap.G 固有阴影", ref aoOpen))
         {

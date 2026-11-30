@@ -15,6 +15,8 @@ Shader "CartoonShading/PunishingBody"
         [Enum(Ramp, 0, ToonRamp, 1, FakeSSS, 2)] _SkinShadingMode("皮肤渲染方式", Float) = 1
         // 在白色与 Ramp 颜色之间混合：0 不改变基础色，1 完整使用 Ramp 乘色。
         _RampTintStrength("Ramp 染色强度", Range(0, 1)) = 0.3
+        // 仅二分 Ramp 模式使用：单独控制采样坐标的过渡半宽，与阴影共用分界中心。
+        _RampSoftness("Ramp 过渡半宽", Range(0, 1)) = 0.05
 
         // ==================== 法线控制 ====================
         // 控制切线空间法线的凹凸强度；设为 0 时使用模型自身法线。
@@ -34,6 +36,17 @@ Shader "CartoonShading/PunishingBody"
         // 仅方式 2 使用：在明暗过渡区加色，强度设为 0 即关闭色带。
         _ShadowEdgeColor("假 SSS 交界颜色", Color) = (0.3, 0, 0, 1)
         _ShadowEdgeStrength("假 SSS 交界强度", Range(0, 2)) = 1
+
+        // ==================== Blinn-Phong 高光 ====================
+        // 标准 Blinn-Phong：半角向量与法线夹角的指数次幂，高光颜色固定为白色。
+        // 强度：0 关闭高光，1 为标准亮度，可继续叠加以便观察。
+        _SpecularIntensity("Blinn-Phong 高光强度", Range(0, 4)) = 1
+        // 标准指数为 32；数值越大高光越集中，越小越铺开。
+        _SpecularExponent("Blinn-Phong 高光范围（指数）", Range(1, 256)) = 32
+        // 半角高光值超过该阈值才可见，阈值越高亮斑越小。
+        _SpecularThreshold("高光阈值", Range(0, 1)) = 0.02
+        // 阈值两侧的过渡半宽：越小边缘越硬，越大高光越软。
+        _SpecularSoftness("高光软硬（过渡半宽）", Range(0, 0.5)) = 0.08
 
         // ==================== G 通道固有阴影 ====================
         // AOMap.g 的通道值需按贴图实际范围校正，不能直接当作白色 1 使用。
@@ -94,6 +107,7 @@ Shader "CartoonShading/PunishingBody"
                 float _NormalScale;
                 // 使用普通 if 切换三种方式，无需着色器关键字。
                 float _RampTintStrength;
+                float _RampSoftness;
                 float _SkinShadingMode;
                 // 身体二分阴影的颜色、分界与过渡参数。
                 half4 _ShadowColor;
@@ -102,6 +116,11 @@ Shader "CartoonShading/PunishingBody"
                 float _ShadowSoftness;
                 float _ShadowAAFactor;
                 float _ShadowEdgeStrength;
+                // 标准 Blinn-Phong 高光的整体强度、指数范围与边缘软硬。
+                float _SpecularIntensity;
+                float _SpecularExponent;
+                float _SpecularThreshold;
+                float _SpecularSoftness;
                 // 固有阴影的通道范围校正与强度控制。
                 float _ShadowAOBlackPoint;
                 float _ShadowAOWhitePoint;
@@ -226,9 +245,12 @@ Shader "CartoonShading/PunishingBody"
                 float3 normalWS = normalize(TransformTangentToWorld(normalTS, tangentToWorld));
 
                 Light mainLight = GetMainLight();
-                float NdotL = dot(normalWS, mainLight.direction) * 0.5 + 0.5;              
+                // 保留余弦原值供高光判断受光面，半兰伯特仅用于 Ramp 采样。
+                float rawNdotL = dot(normalWS, mainLight.direction);
+                float NdotL = rawNdotL * 0.5 + 0.5;              
                 float aaWidth = fwidth(NdotL) * _ShadowAAFactor;
-                float softness = max(_ShadowSoftness,aaWidth);
+                // 阴影半宽与 Ramp 半宽独立设置，共用导数抗锯齿下限并避免零宽度。
+                float softness = max(0.0001, max(_ShadowSoftness, aaWidth));
                 half3 rampTint = half3(1, 1, 1);
                 float shadowAOStart = min(_ShadowAOBlackPoint, _ShadowAOWhitePoint);
                 float shadowAOEnd = max(max(_ShadowAOBlackPoint, _ShadowAOWhitePoint),shadowAOStart + 0.0001);
@@ -244,7 +266,7 @@ Shader "CartoonShading/PunishingBody"
                 else if (_SkinShadingMode < 1.5)
                 {
                     // 方式 2：保留二分 Ramp、阴影乘色以及直接乘 AO 的原有算法。                
-                    float lightBand = smoothstep(_ShadowThreshold - softness, _ShadowThreshold + softness, NdotL);
+                    float lightBand = smoothstep(_ShadowThreshold - softness, _ShadowThreshold + softness, NdotL);  
                     half4 rampMap = SAMPLE_TEXTURE2D(_BodySkinRampMap, sampler_BodySkinRampMap, TRANSFORM_TEX(half2(lightBand, 0.5), _BodySkinRampMap));
                     half3 toonDiffuseTint = lerp(_ShadowColor.rgb, half3(1, 1, 1), lightBand);
                     rampTint = lerp(half3(1, 1, 1), rampMap.rgb, _RampTintStrength);
@@ -265,6 +287,23 @@ Shader "CartoonShading/PunishingBody"
 
                 half3 toonDiffuse = baseMap.rgb  * rampTint;
                 toonDiffuse *= mainLight.color.rgb * mainLight.distanceAttenuation ;
+
+                // ---------- 4. 标准 Blinn-Phong 高光 ----------
+                // 半角向量由光照方向与观察方向相加后归一化，再与法线取夹角。
+                float3 viewDirectionWS = GetWorldSpaceNormalizeViewDir(IN.positionWS);
+                float3 halfDirectionWS = SafeNormalize(mainLight.direction + viewDirectionWS);
+                float NdotH = saturate(dot(normalWS, halfDirectionWS));
+                // 指数控制高光范围，钳制到 1 以免 pow 出现退化的常数值。
+                float specularTerm = pow(NdotH, max(_SpecularExponent, 1.0));
+                // 用阈值 + 半宽把连续高光整理成可软可硬的亮斑，半宽为 0 时仍是硬边。
+                float specularSoftness = max(_SpecularSoftness, 0.0001);
+                float specularBand = smoothstep(_SpecularThreshold - specularSoftness,
+                    _SpecularThreshold + specularSoftness, specularTerm);
+                // 背光面没有高光，余弦项平滑过渡到暗部；光照颜色与衰减沿用主光。
+                half3 specular = _SpecularIntensity * specularBand
+                    * mainLight.color.rgb * mainLight.distanceAttenuation
+                    * saturate(rawNdotL);
+                toonDiffuse += specular;
 
                 return half4(toonDiffuse.rgb, 1); // 三种方式共用基础色与主光输出，便于比较。
             }
