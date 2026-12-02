@@ -210,13 +210,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 442140907}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.040805493, y: 0.95852786, z: -0.16855888, w: 0.22615716}
+  m_LocalRotation: {x: -0.16382441, y: -0.32857594, z: 0.05691006, w: -0.92841846}
   m_LocalPosition: {x: -1.0129299, y: 1.3387617, z: 0.71987987}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 19.974, y: 873.47, z: 0.121}
+  m_LocalEulerAnglesHint: {x: 19.974, y: 399, z: 0.121}
 --- !u!114 &442140910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -708,17 +708,25 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2403127769403958463, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.1748
+      objectReference: {fileID: 0}
     - target: {fileID: 2497612855890217643, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3855404835209929816, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
+      propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4163893926259053100, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4246074708124448280, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4269158776474095552, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_Mesh
@@ -774,7 +782,7 @@ PrefabInstance:
       objectReference: {fileID: 4300000, guid: ae3a36573ef330d468cc9b2da16d3adc, type: 2}
     - target: {fileID: 8287302840231292443, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9215384997742984026, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
