@@ -399,6 +399,7 @@ Shader "CartoonShading/PunishingBody"
             ZWrite Off
             ZTest LEqual
             Cull Front
+            //ZOffset //TODO 描边深度偏移
 
             HLSLPROGRAM
             #pragma vertex vertOutline

@@ -210,13 +210,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 442140907}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.16382441, y: -0.32857594, z: 0.05691006, w: -0.92841846}
+  m_LocalRotation: {x: 0.07841884, y: 0.8741048, z: -0.15469158, w: 0.4537201}
   m_LocalPosition: {x: -1.0129299, y: 1.3387617, z: 0.71987987}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 19.974, y: 399, z: 0.121}
+  m_LocalEulerAnglesHint: {x: 19.974, y: 125.1, z: -0.2}
 --- !u!114 &442140910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -702,7 +702,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1610528110611638115, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1692601345583703788, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
@@ -735,6 +735,10 @@ PrefabInstance:
     - target: {fileID: 4706364177220186115, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268210755215260826, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0683
       objectReference: {fileID: 0}
     - target: {fileID: 6742346754343209052, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -782,11 +786,19 @@ PrefabInstance:
       objectReference: {fileID: 4300000, guid: ae3a36573ef330d468cc9b2da16d3adc, type: 2}
     - target: {fileID: 8287302840231292443, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8880218907694456821, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 761b473058a3a134293db253fd939d60, type: 2}
+    - target: {fileID: 8890885494777098222, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.1117
       objectReference: {fileID: 0}
     - target: {fileID: 9215384997742984026, guid: f00cacd6689a6a54d9caa6a16009312a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

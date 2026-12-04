@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEditor.Rendering;
 using UnityEngine;
 
-// PunishingCloth / PunishingBody 共用材质面板：只负责参数显示与关键字同步。
+// PunishingCloth / PunishingBody / PunishingFace 共用材质面板：负责参数显示与关键字同步。
 // 使用 MaterialEditor 的原生控件，保留撤销、多材质编辑和贴图缩放/偏移。
 public sealed class PunishingClothShaderGUI : ShaderGUI
 {
@@ -19,8 +19,9 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
     {
         editor = materialEditor;
         properties = materialProperties;
-        // Body 使用皮肤 Ramp；仅显示当前 Shader 保留的功能分区。
+        // Body / Face 使用皮肤 Ramp；Face 按 Shader 名称识别，避免依赖临时贴图属性。
         bool isBody = FindProperty("_BodySkinRampMap", properties, false) != null;
+        bool isFace = (editor.target as Material)?.shader?.name == "CartoonShading/PunishingFace";
         EditorGUI.BeginChangeCheck();
 
         // 先选择方式，再决定显示哪些参数；原生下拉框支持撤销和多材质编辑。
@@ -45,6 +46,12 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
             Texture("_BaseMap");
             Texture("_AOMap");
             Texture("_NormalMap", "_NormalScale");
+            if (isFace)
+            {
+                Texture("_NoseSpecularMaskMap");
+                Texture("_cheekMap");
+                Property("_FaceCheekStrength");
+            }
             if (showRamp)
                 Texture(isBody ? "_BodySkinRampMap" : "_PBRMap");
         }
@@ -53,7 +60,7 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
         {
             if (isBody)
             {
-                Group("身体二分阴影", ref shadowOpen,
+                Group(isFace ? "脸部二分阴影" : "身体二分阴影", ref shadowOpen,
                     "_ShadowColor", "_ShadowThreshold", "_ShadowSoftness", "_ShadowAAFactor");
             }
             else
@@ -67,7 +74,7 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
             Group("假 SSS 交界色带", ref sssOpen,
                 "_ShadowEdgeColor", "_ShadowEdgeStrength");
         }
-        // Cloth 使用 PBR / NPR 高光，只有 Body 存在标准 Blinn-Phong 高光参数。
+        // Cloth 使用 PBR / NPR 高光；Body / Face 保留 Blinn-Phong 高光参数。
         if (isBody && Section("Blinn-Phong 高光", ref blinnPhongOpen))
         {
             Property("_SpecularIntensity");
@@ -80,7 +87,9 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
                 "阈值裁掉暗部高光，过渡半宽控制边缘软硬：0 为硬边，越大越柔和。\n" +
                 "只作用于主光，不乘固有阴影。", MessageType.Info);
         }
-        if (Section("AOMap.G 固有阴影", ref aoOpen))
+        // Face 已删除固有阴影参数，不再绘制该分区，避免查找不存在的属性。
+        if (FindProperty("_ShadowAOBlackPoint", properties, false) != null
+            && Section("AOMap.G 固有阴影", ref aoOpen))
         {
             Property("_ShadowAOBlackPoint");
             Property("_ShadowAOWhitePoint");

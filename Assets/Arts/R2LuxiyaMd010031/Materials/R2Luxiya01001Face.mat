@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: R2Luxiya01001Face
-  m_Shader: {fileID: 4800000, guid: b3a7d993e8347404e957e2e2e9ef1c98, type: 3}
+  m_Shader: {fileID: 4800000, guid: 292bd1ab70bde104885ddd41961ce514, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -46,7 +46,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BodySkinRampMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 6dbc0d6840823ff48a1104ad7b7540cd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -54,7 +54,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DebugMap:
-        m_Texture: {fileID: 2800000, guid: 6a4d3893ad6ecc144bee6357d16ef8ea, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4a26ecf3bdf157c44b9a64697050a526, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -85,6 +85,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _NoseSpecularMaskMap:
+        m_Texture: {fileID: 2800000, guid: 6a4d3893ad6ecc144bee6357d16ef8ea, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -95,6 +99,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _cheekMap:
+        m_Texture: {fileID: 2800000, guid: 4a26ecf3bdf157c44b9a64697050a526, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -128,6 +136,7 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
+    - _FaceCheekStrength: 0
     - _GlossMapScale: 1
     - _Glossiness: 0.4472136
     - _GlossyReflections: 1
@@ -145,26 +154,26 @@ Material:
     - _OutlineWidthScalingMode: 0
     - _OutlineZOffset: 0.0008
     - _Parallax: 0.02
-    - _PreviewChannel: 1
+    - _PreviewChannel: 4
     - _QueueOffset: 0
-    - _RampSoftness: 0.05
-    - _RampTintStrength: 0.3
+    - _RampSoftness: 0.399
+    - _RampTintStrength: 0.5
     - _ReceiveShadows: 1
     - _ShadowAAFactor: 0.5
     - _ShadowAOBlackPoint: 0.02
     - _ShadowAOStrength: 1
     - _ShadowAOWhitePoint: 0.33
     - _ShadowEdgeStrength: 1
-    - _ShadowSoftness: 0
-    - _ShadowThreshold: 0.18
+    - _ShadowSoftness: 0.245
+    - _ShadowThreshold: 0.5
     - _SkinShadingMode: 1
     - _Smoothness: 0.4472136
     - _SmoothnessTextureChannel: 0
-    - _SpecularExponent: 32
+    - _SpecularExponent: 3
     - _SpecularHighlights: 1
-    - _SpecularIntensity: 1
-    - _SpecularSoftness: 0.08
-    - _SpecularThreshold: 0.02
+    - _SpecularIntensity: 0.25
+    - _SpecularSoftness: 0.046
+    - _SpecularThreshold: 0.526
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
@@ -177,7 +186,7 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShadowColor: {r: 0.5, g: 0.5, b: 0.65, a: 1}
+    - _ShadowColor: {r: 1, g: 1, b: 1, a: 1}
     - _ShadowEdgeColor: {r: 0.29999998, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
