@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EID_0553
+  m_Shader: {fileID: 4800000, guid: 7a23f18e2f4e7e04fb02b3e604ec9708, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _RD_Tex_S2_B0:
+        m_Texture: {fileID: 2800000, guid: 391282146bbe49b479f935fcc3284588, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B1:
+        m_Texture: {fileID: 2800000, guid: c2c58330fea3ab64c815bb27cc3ca3d5, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B2:
+        m_Texture: {fileID: 2800000, guid: c6ac4faeb040cac479f59def5e94d373, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B3:
+        m_Texture: {fileID: 2800000, guid: d44bd94fcc3d0dd468a7a99e7da20a50, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B4:
+        m_Texture: {fileID: 2800000, guid: 79d4320386517ba45b53283a26d4ecab, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B5:
+        m_Texture: {fileID: 2800000, guid: 79d4320386517ba45b53283a26d4ecab, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats: []
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

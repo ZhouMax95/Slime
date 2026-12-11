@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: R74900_S4815_V74901
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 128
+  m_Height: 1
+  m_CompleteImageSize: 512
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 9
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 512
+  _typelessdata: 9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff9a6f78ff996e79ff9c6d77ff9f6b75ffa46972ffaa666effad656cffb15f62ffb65c5fffbb5a5cffc25657ffcb5152ffcf4f4fffd64a47ffde4945ffe54842ffec4840fff2473efff7473dfffd4940fffe6058ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

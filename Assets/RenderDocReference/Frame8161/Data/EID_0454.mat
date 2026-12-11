@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EID_0454
+  m_Shader: {fileID: 4800000, guid: bd74eb23a1abd144090de860cc2cca28, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _RD_Tex_S2_B0:
+        m_Texture: {fileID: 2800000, guid: 1e259c9b2689dd04186ea447ed7df746, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B1:
+        m_Texture: {fileID: 2800000, guid: 21edc5abe073dcf48a93e3bc57071bee, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B2:
+        m_Texture: {fileID: 2800000, guid: c1bb7d68b7357bf45a93a168ee5f4029, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B3:
+        m_Texture: {fileID: 2800000, guid: 2caceb4efdffc214cb69bbb7e2197f70, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B4:
+        m_Texture: {fileID: 2800000, guid: ba5e8af1e6e79934bae260f72c0ace9b, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B5:
+        m_Texture: {fileID: 2800000, guid: 79d4320386517ba45b53283a26d4ecab, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B6:
+        m_Texture: {fileID: 2800000, guid: 79d4320386517ba45b53283a26d4ecab, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RD_Tex_S2_B7:
+        m_Texture: {fileID: 8900000, guid: f6cdce144e9e05b44a35f1677308c50c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats: []
+    m_Colors: []
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
