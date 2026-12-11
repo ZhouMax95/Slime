@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEditor.Rendering;
 using UnityEngine;
 
-// PunishingCloth / PunishingBody / PunishingFace 共用材质面板：负责参数显示与关键字同步。
+// Punishing 系列共用材质面板，负责参数显示与关键字同步。
 // 使用 MaterialEditor 的原生控件，保留撤销、多材质编辑和贴图缩放/偏移。
 public sealed class PunishingClothShaderGUI : ShaderGUI
 {
@@ -19,73 +19,84 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
     {
         editor = materialEditor;
         properties = materialProperties;
-        // Body / Face 使用皮肤 Ramp；Face 按 Shader 名称识别，避免依赖临时贴图属性。
-        bool isBody = FindProperty("_BodySkinRampMap", properties, false) != null;
-        bool isFace = (editor.target as Material)?.shader?.name == "CartoonShading/PunishingFace";
+        bool hasSkinRamp = FindProperty("_BodySkinRampMap", properties, false) != null;
+        bool hasPbr = FindProperty("_PBRMap", properties, false) != null;
+        bool isHair = FindProperty("_HairSpecularMaskMap", properties, false) != null;
+        string shaderName = (editor.target as Material)?.shader?.name;
+        bool isFace = shaderName == "CartoonShading/PunishingFace";
+        bool isEye = shaderName == "CartoonShading/PunishingEye";
         EditorGUI.BeginChangeCheck();
 
         // 先选择方式，再决定显示哪些参数；原生下拉框支持撤销和多材质编辑。
-        MaterialProperty skinMode = isBody ? FindProperty("_SkinShadingMode", properties) : null;
-        if (isBody && Section("皮肤渲染方式", ref rampOpen))
+        MaterialProperty skinMode = FindProperty("_SkinShadingMode", properties, false);
+        // 头发的着色参数可以预先配置，调节模式时保持可见。
+        bool showAllSkinSettings = isHair || skinMode?.hasMixedValue == true;
+        if (skinMode != null && Section("皮肤渲染方式", ref rampOpen))
         {
             editor.PopupShaderProperty(skinMode, new GUIContent("渲染方式"),
                 new[] { "连续 Ramp", "二分 Ramp + 阴影色", "二分阴影 + 假 SSS" });
-            if (skinMode.hasMixedValue || skinMode.floatValue < 1.5f)
+            if (showAllSkinSettings || skinMode.floatValue < 1.5f)
                 Property("_RampTintStrength");
             // 连续 Ramp 直接使用半兰伯特，假 SSS 不采样 Ramp；只有二分 Ramp 使用此半宽。
-            if (skinMode.hasMixedValue || (skinMode.floatValue >= 0.5f && skinMode.floatValue < 1.5f))
+            if (showAllSkinSettings || (skinMode.floatValue >= 0.5f && skinMode.floatValue < 1.5f))
                 Property("_RampSoftness");
         }
-        bool showRamp = !isBody || skinMode.hasMixedValue || skinMode.floatValue < 1.5f;
-        bool showShadow = !isBody || skinMode.hasMixedValue || skinMode.floatValue >= 0.5f;
-        bool showSSS = isBody && (skinMode.hasMixedValue || skinMode.floatValue >= 1.5f);
+        bool showRamp = hasSkinRamp && (showAllSkinSettings || skinMode == null || skinMode.floatValue < 1.5f);
+        bool showToonShadow = isEye || showAllSkinSettings || (skinMode != null && skinMode.floatValue >= 0.5f);
+        bool showShadowEdge = isEye || showAllSkinSettings || (skinMode != null && skinMode.floatValue >= 1.5f);
 
         // ---------- 贴图：每张贴图保留独立的缩放和偏移 ----------
-        if (Section("纹理与法线", ref texturesOpen))
+        if (Section(isEye ? "眼部贴图" : "纹理与法线", ref texturesOpen))
         {
             Texture("_BaseMap");
             Texture("_AOMap");
-            Texture("_NormalMap", "_NormalScale");
-            if (isFace)
+            if (!isEye)
+                Texture("_NormalMap", "_NormalScale");
+            if (isHair)
+                Texture("_HairSpecularMaskMap");
+            if (isFace || isHair)
             {
                 Texture("_NoseSpecularMaskMap");
                 Texture("_cheekMap");
                 Property("_FaceCheekStrength");
             }
             if (showRamp)
-                Texture(isBody ? "_BodySkinRampMap" : "_PBRMap");
+                Texture("_BodySkinRampMap");
+            if (hasPbr)
+                Texture("_PBRMap");
         }
 
-        if (showShadow)
+        if (showToonShadow)
         {
-            if (isBody)
-            {
-                Group(isFace ? "脸部二分阴影" : "身体二分阴影", ref shadowOpen,
-                    "_ShadowColor", "_ShadowThreshold", "_ShadowSoftness", "_ShadowAAFactor");
-            }
-            else
-            {
-                Group("NPR / PBR 共用二分阴影", ref shadowOpen,
-                    "_ShadowColor", "_ShadowThreshold", "_ShadowSoftness");
-            }
+            string part = isEye ? "眼部" : isHair ? "头发" : isFace ? "脸部" : "身体";
+            Group(part + "二分阴影", ref shadowOpen,
+                "_ShadowColor", "_ShadowThreshold", "_ShadowSoftness", "_ShadowAAFactor");
         }
-        if (showSSS)
+        else if (hasPbr)
         {
-            Group("假 SSS 交界色带", ref sssOpen,
+            Group("NPR / PBR 共用二分阴影", ref shadowOpen,
+                "_ShadowColor", "_ShadowThreshold", "_ShadowSoftness");
+        }
+        if (showShadowEdge)
+        {
+            Group(isEye ? "阴影交界色带" : "假 SSS 交界色带", ref sssOpen,
                 "_ShadowEdgeColor", "_ShadowEdgeStrength");
         }
-        // Cloth 使用 PBR / NPR 高光；Body / Face 保留 Blinn-Phong 高光参数。
-        if (isBody && Section("Blinn-Phong 高光", ref blinnPhongOpen))
+        if (FindProperty("_SpecularIntensity", properties, false) != null
+            && Section("Blinn-Phong 高光", ref blinnPhongOpen))
         {
             Property("_SpecularIntensity");
             Property("_SpecularExponent");
             Property("_SpecularThreshold");
             Property("_SpecularSoftness");
-            EditorGUILayout.HelpBox(
-                "标准 Blinn-Phong：高光颜色为白色。\n" +
-                "强度为 0 时关闭高光；指数 32 为标准值，越大越集中、越小越铺开。\n" +
-                "阈值裁掉暗部高光，过渡半宽控制边缘软硬：0 为硬边，越大越柔和。\n" +
-                "只作用于主光，不乘固有阴影。", MessageType.Info);
+            if (!isHair)
+            {
+                EditorGUILayout.HelpBox(
+                    "标准 Blinn-Phong：高光颜色为白色。\n" +
+                    "强度为 0 时关闭高光；指数 32 为标准值，越大越集中、越小越铺开。\n" +
+                    "阈值裁掉暗部高光，过渡半宽控制边缘软硬：0 为硬边，越大越柔和。\n" +
+                    "只作用于主光，不乘固有阴影。", MessageType.Info);
+            }
         }
         // Face 已删除固有阴影参数，不再绘制该分区，避免查找不存在的属性。
         if (FindProperty("_ShadowAOBlackPoint", properties, false) != null
@@ -95,14 +106,14 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
             Property("_ShadowAOWhitePoint");
             Property("_ShadowAOStrength");
         }
-        if (!isBody)
+        if (hasPbr)
         {
             Group("PBR 材质与直接漫反射", ref pbrOpen,
                 "_MetallicScale", "_MetallicOffset", "_RoughnessScale", "_RoughnessOffset", "_PBRDiffuseToon");
         }
 
         // ---------- 高光：开关关闭时保留参数，禁用编辑以明确当前状态 ----------
-        if (!isBody && Section("GGX D 项风格化高光", ref ggxOpen))
+        if (hasPbr && Section("GGX D 项风格化高光", ref ggxOpen))
         {
             Property("_PBRSpecularStylized");
             using (new EditorGUI.DisabledScope(IsOff("_PBRSpecularStylized")))
@@ -122,7 +133,7 @@ public sealed class PunishingClothShaderGUI : ShaderGUI
             }
         }
 
-        if (!isBody && Section("NPR 高光（当前停用）", ref nprOpen))
+        if (hasPbr && Section("NPR 高光（当前停用）", ref nprOpen))
         {
             EditorGUILayout.HelpBox("当前 Shader 中的 NPR 高光计算已注释，以下参数暂不影响画面。", MessageType.Info);
             using (new EditorGUI.DisabledScope(true))
